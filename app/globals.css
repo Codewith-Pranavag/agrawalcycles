@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #e22637;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #20272c;
+  background: #ffffff;
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth-scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .container-pw {
+    @apply mx-auto w-full max-w-[1290px] px-4 sm:px-6 lg:px-8;
+  }
+  /* squared techno display headings */
+  .font-display {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: 0.01em;
+  }
+  /* red primary button used across the theme */
+  .btn-brand {
+    @apply inline-flex items-center justify-center bg-brand px-8 py-3.5 font-display text-sm font-semibold uppercase tracking-wider text-white transition-colors duration-300 hover:bg-brand-dark;
+  }
+  /* small red "eyebrow" label with side dashes */
+  .eyebrow {
+    @apply flex items-center justify-center gap-3 font-display text-sm font-bold uppercase tracking-[0.18em] text-brand;
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    @apply h-px w-8 bg-brand/60;
+  }
+  /* shared form input style */
+  .field {
+    @apply w-full border border-line bg-white px-4 py-3 text-ink outline-none transition-colors placeholder:text-muted focus:border-brand;
+  }
+  /* section vertical rhythm */
+  .section {
+    @apply py-16 lg:py-24;
+  }
+}
+
+/* hide scrollbar for horizontal rails where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
